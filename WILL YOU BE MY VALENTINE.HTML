@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WILL YOU BE VALENTINE? 🥺</title>
+    <link rel="stylesheet" type="text/css" href="STYLE.css">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-image: url('Us.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            font-size: 4em;
+            text-align: center;
+            color: #CF5E93;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px 50px;
+            border-radius: 30px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .btn {
+            padding: 20px 45px;
+            font-size: 26px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .yes {
+            background-color: rgba(255, 77, 109, 0.90);
+            color: white;
+        }
+
+        .no {
+            background-color: rgba(255, 255, 255, 0.90);
+            color: #ff4d6d;
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body onclick="enableMusic()">
+
+    <audio id="bgMusic" autoplay loop muted>
+        <source src="lany-instrumental.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1 style="font-size: 90px;color: #F200FF">WILL YOU BE MY VALENTINE? </h1>
+
+    <div class="container">
+        <button class="btn yes" onclick="yesClick()">YES ❤️</button>
+        <button class="btn no" onclick="noClick()">NO 💔</button>
+    </div>
+
+   <script>
+        const music = document.getElementById("bgMusic");
+
+        function enableMusic() {
+            music.muted = false;
+            music.play();
+            document.body.onclick = null; // only once
+        }
+
+        function yesClick() {
+            window.location.href = "date.html";
+        }
+
+        function noClick() {
+            alert("Wait… think again 🥺💔");
+        }
+    </script>
+
+</body>
+</html>
